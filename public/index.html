@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="juru-token" content="__JURU_TOKEN__">
+  <meta name="color-scheme" content="dark light">
+  <title>juru — penerjemah rapat</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/app.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="bar">
+    <div class="mark">
+      <span class="word">juru</span>
+      <span class="tag">penerjemah rapat</span>
+    </div>
+
+    <div class="pair" role="group" aria-label="Pasangan bahasa">
+      <label class="lang">
+        <span>mereka bicara</span>
+        <select id="from"></select>
+      </label>
+      <button id="swap" class="swap" type="button" title="Tukar bahasa" aria-label="Tukar bahasa">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h14m0 0-4-4m4 4-4 4M20 16H6m0 0 4-4m-4 4 4 4"/></svg>
+      </button>
+      <label class="lang">
+        <span>saya baca</span>
+        <select id="to"></select>
+      </label>
+    </div>
+
+    <div class="tools">
+      <div class="meter" id="meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      <span class="status" id="status" role="status">siap</span>
+      <button id="float" class="ghost" type="button" title="Subtitle mengambang di atas Zoom (Alt+F)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><rect x="11" y="11" width="8" height="6" rx="1" class="fill"/></svg>
+        <span>Mengambang</span>
+      </button>
+      <button id="export" class="ghost" type="button" title="Simpan transkrip sebagai .txt">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg>
+        <span>Simpan</span>
+      </button>
+      <button id="rec" class="rec" type="button" aria-pressed="false" title="Mulai / berhenti mendengar (Alt+R)">
+        <span class="dot"></span><span class="label">Dengarkan</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="desk">
+    <section class="sheet" aria-label="Transkrip dan terjemahan">
+      <div class="scroll" id="scroll">
+        <ol class="log" id="log" aria-live="polite"></ol>
+
+        <div class="empty" id="empty">
+          <p class="lede">Nyalakan, lalu biarkan rapatnya berjalan.</p>
+          <ol class="steps">
+            <li><span><b>Pilih bahasa.</b> Kiri: bahasa yang dipakai di rapat. Kanan: bahasa yang ingin Anda baca.</span></li>
+            <li><span><b>Tekan Dengarkan.</b> Izinkan mikrofon. Kalau memakai headset, arahkan audio Zoom ke kabel virtual (lihat README).</span></li>
+            <li><span><b>Tekan Mengambang</b> supaya subtitle tetap di atas jendela Zoom. Tanya apa saja di panel kanan.</span></li>
+          </ol>
+          <p class="fine">Tidak ada yang disimpan ke disk. Transkrip hilang saat tab ditutup, kecuali Anda menekan Simpan.</p>
+        </div>
+
+        <div class="live" id="live" hidden><span class="t">··:··</span><p id="liveText"></p></div>
+      </div>
+
+      <form class="manual" id="manual" autocomplete="off">
+        <input id="manualText" type="text" maxlength="2000" placeholder="Atau ketik / tempel kalimat untuk diterjemahkan…" aria-label="Teks untuk diterjemahkan">
+        <button type="submit" class="ghost">Terjemahkan</button>
+      </form>
+    </section>
+
+    <aside class="ask" aria-label="Tanya tentang rapat">
+      <div class="ask-head">
+        <h2>Tanya</h2>
+        <p>tentang apa yang sedang dibahas</p>
+      </div>
+      <div class="chips" id="chips">
+        <button type="button" data-q="Ringkas rapat sejauh ini dalam beberapa poin.">Ringkas</button>
+        <button type="button" data-q="Apa maksud kalimat terakhir yang diucapkan, dan apa yang sebenarnya diharapkan dari saya?">Maksudnya apa?</button>
+        <button type="button" data-q="Daftar keputusan, tugas, dan tenggat yang disebut sejauh ini.">Tugas &amp; keputusan</button>
+        <button type="button" data-q="Bantu saya menjawab poin terakhir. Beri kalimat yang bisa saya ucapkan langsung.">Bantu saya jawab</button>
+      </div>
+      <div class="thread" id="thread" aria-live="polite"></div>
+      <form class="composer" id="askForm" autocomplete="off">
+        <textarea id="askText" rows="2" maxlength="2000" placeholder="Misal: tadi dia minta laporan kapan?" aria-label="Pertanyaan"></textarea>
+        <button type="submit" class="send" aria-label="Kirim pertanyaan">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13m0 0-5-5m5 5-5 5"/></svg>
+        </button>
+      </form>
+    </aside>
+  </main>
+
+  <div class="toast" id="toast" role="alert" hidden></div>
+
+  <template id="subtitleTpl">
+    <div class="sub">
+      <p class="sub-prev"></p>
+      <p class="sub-now"></p>
+      <p class="sub-src"></p>
+    </div>
+  </template>
+</body>
+</html>

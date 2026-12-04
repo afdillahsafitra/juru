@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <title>juru</title>
+  <link rel="stylesheet" href="popup.css">
+  <script src="langs.js" defer></script>
+  <script src="popup.js" defer></script>
+</head>
+<body>
+  <header><span class="word">juru</span><span class="tag">zoom · meet</span></header>
+
+  <section class="conn" id="conn">
+    <span class="dot" id="dot"></span>
+    <div>
+      <p class="title" id="connTitle">memeriksa server…</p>
+      <p class="sub" id="connSub"></p>
+    </div>
+  </section>
+
+  <section class="setup" id="setup" hidden>
+    <p>Tambahkan baris ini ke file <code>.env</code> di folder juru, lalu jalankan ulang <code>npm start</code>:</p>
+    <div class="code"><code id="envLine"></code><button id="copy" type="button">Salin</button></div>
+  </section>
+
+  <section class="langs">
+    <label><span>Bahasa rapat</span><select id="from"></select></label>
+    <span class="arrow">→</span>
+    <label><span>Saya baca</span><select id="to"></select></label>
+  </section>
+
+  <button id="toggle" class="main" type="button">Tampilkan / sembunyikan di tab rapat</button>
+
+  <ol class="steps">
+    <li><span>Buka rapat di browser: <b>meet.google.com</b> atau <b>app.zoom.us</b> (“join from your browser”).</span></li>
+    <li><span>Nyalakan caption rapat (Meet: tombol <b>CC</b>; Zoom: <b>Captions → Show captions</b>), atau klik <b>Suara</b> di kartu Juru untuk mendengar lewat mikrofon.</span></li>
+    <li><span>Klik <b>Saran jawaban</b> untuk 3 pilihan kalimat balasan. Pintasan: <b>Alt+Shift+J</b>.</span></li>
+  </ol>
+</body>
+</html>

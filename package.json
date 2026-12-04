@@ -1,0 +1,13 @@
+{
+  "name": "juru",
+  "version": "1.0.0",
+  "description": "Juru — penerjemah & asisten rapat Zoom real-time",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "type": "module",
+  "private": "true",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.17.0"
+  }
+}
